@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #fafafa;
+    color: #111827; /* text-gray-900 equivalent */
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Rich-text inline formatting for Ofi Workspace blocks */
+.ofi-rich-block:empty::before {
+  content: attr(data-placeholder);
+  color: #d1d5db; /* text-gray-300 */
+  pointer-events: none;
+}
+
+.ofi-rich-block b,
+.ofi-rich-block strong {
+  font-weight: 700;
+}
+
+.ofi-rich-block u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.ofi-rich-block i,
+.ofi-rich-block em {
+  font-style: italic;
+}
+
+.ofi-rich-block s,
+.ofi-rich-block strike {
+  text-decoration: line-through;
+}
+
+.ofi-rich-block mark {
+  background-color: #fef08a;
+  color: #111827;
+  padding: 0 2px;
+  border-radius: 3px;
+}
